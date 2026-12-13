@@ -1,16 +1,40 @@
 import { useEffect, useRef, useState } from "react";
 import { Code2, BrainCircuit, Database, Terminal, Layout, Cpu, Network, Cloud, Activity } from "lucide-react";
 
+type SkillAccent = "cyan" | "pink" | "green";
+
+const SKILL_ACCENT_CLASSES: Record<
+  SkillAccent,
+  { text: string; bg: string; border: string }
+> = {
+  cyan: {
+    text: "text-neon-cyan",
+    bg: "bg-neon-cyan",
+    border: "border-neon-cyan",
+  },
+  pink: {
+    text: "text-neon-pink",
+    bg: "bg-neon-pink",
+    border: "border-neon-pink",
+  },
+  green: {
+    text: "text-neon-green",
+    bg: "bg-neon-green",
+    border: "border-neon-green",
+  },
+};
+
 interface SkillItemProps {
   name: string;
   percentage: number;
-  color: string;
+  accent: SkillAccent;
   icon: React.ReactNode;
 }
 
-function SkillItem({ name, percentage, color, icon }: SkillItemProps) {
+function SkillItem({ name, percentage, accent, icon }: SkillItemProps) {
   const [width, setWidth] = useState(0);
   const itemRef = useRef<HTMLDivElement>(null);
+  const styles = SKILL_ACCENT_CLASSES[accent];
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -36,15 +60,16 @@ function SkillItem({ name, percentage, color, icon }: SkillItemProps) {
     <div ref={itemRef} className="mb-6 group">
       <div className="flex justify-between items-center mb-2">
         <div className="flex items-center gap-2">
-          <div className={`${color} opacity-80 group-hover:opacity-100 transition-opacity`}>
+          <div className={`${styles.text} opacity-80 group-hover:opacity-100 transition-opacity`}>
             {icon}
           </div>
           <span className="font-rajdhani text-gray-200 text-lg tracking-wide group-hover:text-white transition-colors">{name}</span>
         </div>
+        <span className={`font-mono text-xs ${styles.text} opacity-80`}>{percentage}%</span>
       </div>
       <div className="h-2 w-full bg-navy rounded-full overflow-hidden border border-gray-800">
-        <div 
-          className={`h-full rounded-full transition-all duration-1000 ease-out relative ${color.replace('text-', 'bg-')}`}
+        <div
+          className={`h-full rounded-full transition-all duration-1000 ease-out relative ${styles.bg}`}
           style={{ width: `${width}%` }}
         >
           {/* Glowing dot at the end of the progress bar */}
@@ -59,21 +84,22 @@ interface SkillCategoryProps {
   title: string;
   icon: React.ReactNode;
   skills: SkillItemProps[];
-  borderColor: string;
+  accent: SkillAccent;
 }
 
-function SkillCategory({ title, icon, skills, borderColor }: SkillCategoryProps) {
+function SkillCategory({ title, icon, skills, accent }: SkillCategoryProps) {
+  const styles = SKILL_ACCENT_CLASSES[accent];
   return (
-    <div className={`glass-morphism rounded-xl p-8 border-t-2 ${borderColor} hover:shadow-[0_0_30px_rgba(0,0,0,0.3)] transition-all duration-300 transform hover:-translate-y-1`}>
+    <div className={`glass-morphism rounded-xl p-8 border-t-2 ${styles.border} hover:shadow-[0_0_30px_rgba(0,0,0,0.3)] transition-all duration-300 transform hover:-translate-y-1`}>
       <div className="flex items-center gap-4 mb-8 pb-4 border-b border-gray-800">
-        <div className={`p-3 rounded-lg bg-navy ${borderColor.replace('border-', 'text-')}`}>
+        <div className={`p-3 rounded-lg bg-navy ${styles.text}`}>
           {icon}
         </div>
         <h3 className="text-2xl font-orbitron font-bold text-gray-100 tracking-wider">
           {title}
         </h3>
       </div>
-      
+
       <div>
         {skills.map((skill, idx) => (
           <SkillItem key={idx} {...skill} />
@@ -84,38 +110,38 @@ function SkillCategory({ title, icon, skills, borderColor }: SkillCategoryProps)
 }
 
 export default function SkillsSection() {
-  const categories = [
+  const categories: SkillCategoryProps[] = [
     {
       title: "Languages & Frameworks",
       icon: <Code2 size={28} />,
-      borderColor: "border-neon-cyan",
+      accent: "cyan",
       skills: [
-        { name: "Python", percentage: 95, color: "text-neon-cyan", icon: <Terminal size={18} /> },
-        { name: "React.js & Node.js", percentage: 85, color: "text-neon-cyan", icon: <Layout size={18} /> },
-        { name: "Java & C++", percentage: 75, color: "text-neon-cyan", icon: <Cpu size={18} /> },
-        { name: "FastAPI & Flask", percentage: 80, color: "text-neon-cyan", icon: <Activity size={18} /> },
+        { name: "Python", percentage: 95, accent: "cyan", icon: <Terminal size={18} /> },
+        { name: "React.js & Node.js", percentage: 85, accent: "cyan", icon: <Layout size={18} /> },
+        { name: "Java & C++", percentage: 75, accent: "cyan", icon: <Cpu size={18} /> },
+        { name: "FastAPI & Flask", percentage: 80, accent: "cyan", icon: <Activity size={18} /> },
       ]
     },
     {
       title: "AI & Machine Learning",
       icon: <BrainCircuit size={28} />,
-      borderColor: "border-neon-pink",
+      accent: "pink",
       skills: [
-        { name: "Machine Learning", percentage: 90, color: "text-neon-pink", icon: <BrainCircuit size={18} /> },
-        { name: "TensorFlow & PyTorch", percentage: 85, color: "text-neon-pink", icon: <Network size={18} /> },
-        { name: "Computer Vision", percentage: 85, color: "text-neon-pink", icon: <Activity size={18} /> },
-        { name: "Pandas & Scikit-learn", percentage: 90, color: "text-neon-pink", icon: <Database size={18} /> },
+        { name: "Machine Learning", percentage: 90, accent: "pink", icon: <BrainCircuit size={18} /> },
+        { name: "TensorFlow & PyTorch", percentage: 85, accent: "pink", icon: <Network size={18} /> },
+        { name: "Computer Vision", percentage: 85, accent: "pink", icon: <Activity size={18} /> },
+        { name: "Pandas & Scikit-learn", percentage: 90, accent: "pink", icon: <Database size={18} /> },
       ]
     },
     {
       title: "Cloud, Data & Tools",
       icon: <Cloud size={28} />,
-      borderColor: "border-neon-green",
+      accent: "green",
       skills: [
-        { name: "AWS & Cloud Platforms", percentage: 75, color: "text-neon-green", icon: <Cloud size={18} /> },
-        { name: "SQL & PostgreSQL", percentage: 85, color: "text-neon-green", icon: <Database size={18} /> },
-        { name: "PowerBI", percentage: 80, color: "text-neon-green", icon: <Activity size={18} /> },
-        { name: "Git & Firebase", percentage: 85, color: "text-neon-green", icon: <Terminal size={18} /> },
+        { name: "AWS & Cloud Platforms", percentage: 75, accent: "green", icon: <Cloud size={18} /> },
+        { name: "SQL & PostgreSQL", percentage: 85, accent: "green", icon: <Database size={18} /> },
+        { name: "PowerBI", percentage: 80, accent: "green", icon: <Activity size={18} /> },
+        { name: "Git & Firebase", percentage: 85, accent: "green", icon: <Terminal size={18} /> },
       ]
     }
   ];

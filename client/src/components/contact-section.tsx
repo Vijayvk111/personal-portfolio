@@ -26,20 +26,37 @@ export default function ContactSection() {
   });
 
   const contactMutation = useMutation({
-    mutationFn: async (data: ContactFormData) => {
-      return apiRequest("POST", "/api/contact", data);
+    mutationFn: async (data: ContactFormData): Promise<{ mode: "api" | "mailto" }> => {
+      try {
+        await apiRequest("POST", "/api/contact", data);
+        return { mode: "api" };
+      } catch {
+        const subject = encodeURIComponent(data.subject);
+        const body = encodeURIComponent(
+          `Name: ${data.name}\nEmail: ${data.email}\n\n${data.message}`
+        );
+        window.location.href = `mailto:vijaykumard111vk@gmail.com?subject=${subject}&body=${body}`;
+        return { mode: "mailto" };
+      }
     },
-    onSuccess: () => {
-      toast({
-        title: "Message sent successfully!",
-        description: "Thank you for reaching out. I'll get back to you soon.",
-      });
+    onSuccess: ({ mode }) => {
+      if (mode === "api") {
+        toast({
+          title: "Message sent successfully!",
+          description: "Thank you for reaching out. I'll get back to you soon.",
+        });
+      } else {
+        toast({
+          title: "Opening your email client",
+          description: "Complete sending your pre-filled email to vijaykumard111vk@gmail.com.",
+        });
+      }
       setFormData({ name: "", email: "", subject: "", message: "" });
     },
     onError: () => {
       toast({
         title: "Failed to send message",
-        description: "Please try again later or contact me directly.",
+        description: "Please try again later or email me directly at vijaykumard111vk@gmail.com.",
         variant: "destructive",
       });
     },
@@ -107,7 +124,7 @@ export default function ContactSection() {
             
             <div className="flex space-x-4">
               <a 
-                href="https://github.com/vijaykumard111" 
+                href="https://github.com/Vijayvk111" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="w-12 h-12 bg-gradient-to-r from-neon-cyan to-electric-purple rounded-full flex items-center justify-center hover:scale-110 transition-transform duration-300"
@@ -116,7 +133,7 @@ export default function ContactSection() {
                 <FaGithub className="text-navy" size={20} />
               </a>
               <a 
-                href="https://linkedin.com/in/vijaykumard111" 
+                href="https://www.linkedin.com/in/vijay-devaraj-57b624301/" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="w-12 h-12 bg-gradient-to-r from-neon-pink to-neon-green rounded-full flex items-center justify-center hover:scale-110 transition-transform duration-300"
@@ -125,11 +142,11 @@ export default function ContactSection() {
                 <FaLinkedin className="text-navy" size={20} />
               </a>
               <a 
-                href="https://twitter.com/vijaykumard111" 
+                href="https://x.com/VijayDevraj111?t=7xR9RkHj3S8P1N-sFuE8-w&s=09" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="w-12 h-12 bg-gradient-to-r from-neon-green to-neon-cyan rounded-full flex items-center justify-center hover:scale-110 transition-transform duration-300"
-                title="Twitter"
+                title="X (Twitter)"
               >
                 <FaTwitter className="text-navy" size={20} />
               </a>

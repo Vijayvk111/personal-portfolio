@@ -250,7 +250,9 @@
     transform-style: preserve-3d;
   }
   
-  .project-card:hover .project-card-inner {
+  .project-card:hover .project-card-inner,
+  .project-card:focus-within .project-card-inner,
+  .project-card.is-flipped .project-card-inner {
     transform: rotateY(180deg);
   }
   
@@ -259,6 +261,7 @@
     width: 100%;
     height: 100%;
     backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
     border-radius: 1rem;
   }
   

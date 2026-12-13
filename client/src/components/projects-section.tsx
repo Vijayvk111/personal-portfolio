@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Rocket, Brain, Headset, ExternalLink, BarChart3, PieChart, Leaf } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 
@@ -26,8 +27,23 @@ function ProjectCard({
   githubUrl,
   liveUrl
 }: ProjectCardProps) {
+  const [isFlipped, setIsFlipped] = useState(false);
+
   return (
-    <div className="project-card h-80">
+    <div
+      className={`project-card h-[25rem] cursor-pointer ${isFlipped ? "is-flipped" : ""}`}
+      onClick={() => setIsFlipped((prev) => !prev)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          setIsFlipped((prev) => !prev);
+        }
+      }}
+      tabIndex={0}
+      role="button"
+      aria-pressed={isFlipped}
+      aria-label={`${title} project card. Press Enter or click to flip for details.`}
+    >
       <div className="project-card-inner">
         <div className="project-card-front glass-morphism p-6 flex flex-col justify-between">
           <div className="flex-1 flex items-center justify-center">
@@ -39,40 +55,57 @@ function ProjectCard({
             <h3 className={`text-xl font-rajdhani font-bold ${iconColor} mb-2`}>
               {title}
             </h3>
-            <p className="text-gray-300 text-sm">{description}</p>
+            <p className="text-gray-300 text-sm mb-3">{description}</p>
+            <span className="text-xs font-rajdhani uppercase tracking-wider text-gray-400">
+              Hover or tap to flip
+            </span>
           </div>
         </div>
         
-        <div className={`project-card-back bg-gradient-to-br ${gradientFrom} ${gradientTo} p-6 flex flex-col justify-between`}>
+        <div className={`project-card-back bg-gradient-to-br ${gradientFrom} ${gradientTo} p-6 flex flex-col justify-between gap-3 overflow-y-auto text-left`}>
           <div>
-            <h3 className="text-xl font-rajdhani font-bold text-navy mb-4">
+            <h3 className="text-xl font-rajdhani font-bold text-navy mb-2 text-center">
               {title}
             </h3>
-            <p className="text-navy text-sm mb-4">
+            <p className="text-navy text-xs sm:text-sm leading-relaxed mb-3 text-center">
               {longDescription}
             </p>
-            <div className="flex flex-wrap gap-2 mb-4">
+            <div className="flex flex-wrap justify-center gap-1.5">
               {technologies.map((tech) => (
-                <span key={tech} className="bg-navy text-neon-cyan px-2 py-1 rounded text-xs">
+                <span key={tech} className="bg-navy text-neon-cyan px-2 py-0.5 rounded text-xs font-medium">
                   {tech}
                 </span>
               ))}
             </div>
           </div>
-          <div className="flex space-x-4">
-            {liveUrl && (
-              <a href={liveUrl} target="_blank" rel="noopener noreferrer" className="bg-navy text-neon-cyan px-4 py-2 rounded hover:bg-space transition-colors duration-300 flex items-center gap-2">
-                <ExternalLink size={16} />
-                Live Demo
-              </a>
-            )}
-            {githubUrl && (
-              <a href={githubUrl} target="_blank" rel="noopener noreferrer" className="bg-navy text-neon-cyan px-4 py-2 rounded hover:bg-space transition-colors duration-300 flex items-center gap-2">
-                <FaGithub size={16} />
-                Code
-              </a>
-            )}
-          </div>
+          {(liveUrl || githubUrl) && (
+            <div className="flex justify-center gap-3 pt-1 shrink-0">
+              {liveUrl && (
+                <a
+                  href={liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className="bg-navy text-neon-cyan px-4 py-2 rounded text-sm hover:bg-space transition-colors duration-300 flex items-center gap-2"
+                >
+                  <ExternalLink size={16} />
+                  Live Demo
+                </a>
+              )}
+              {githubUrl && (
+                <a
+                  href={githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className="bg-navy text-neon-cyan px-4 py-2 rounded text-sm hover:bg-space transition-colors duration-300 flex items-center gap-2"
+                >
+                  <FaGithub size={16} />
+                  Code
+                </a>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </div>
@@ -155,7 +188,7 @@ export default function ProjectsSection() {
           Featured Projects
         </h2>
         
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {projects.map((project) => (
             <ProjectCard key={project.title} {...project} />
           ))}

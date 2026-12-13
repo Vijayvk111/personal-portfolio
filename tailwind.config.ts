@@ -61,12 +61,12 @@ export default {
           border: "var(--sidebar-border)",
           ring: "var(--sidebar-ring)",
         },
-        space: "var(--space)",
-        navy: "var(--navy)",
-        "neon-cyan": "var(--neon-cyan)",
-        "neon-pink": "var(--neon-pink)",
-        "electric-purple": "var(--electric-purple)",
-        "neon-green": "var(--neon-green)",
+        space: "hsl(240 49% 9% / <alpha-value>)",
+        navy: "hsl(234 39% 14% / <alpha-value>)",
+        "neon-cyan": "hsl(186 100% 50% / <alpha-value>)",
+        "neon-pink": "hsl(326 100% 50% / <alpha-value>)",
+        "electric-purple": "hsl(258 89% 66% / <alpha-value>)",
+        "neon-green": "hsl(158 100% 50% / <alpha-value>)",
       },
       keyframes: {
         "accordion-down": {

@@ -1,5 +1,47 @@
 import { Trophy, Medal, Award as AwardIcon, Image as ImageIcon } from "lucide-react";
 
+type AwardColor = "neon-cyan" | "electric-purple" | "neon-pink" | "neon-green";
+
+const AWARD_COLOR_CLASSES: Record<
+  AwardColor,
+  {
+    cardBorder: string;
+    mediaBorder: string;
+    hoverOverlay: string;
+    text: string;
+    badge: string;
+  }
+> = {
+  "neon-cyan": {
+    cardBorder: "border-neon-cyan/20",
+    mediaBorder: "border-neon-cyan/20",
+    hoverOverlay: "bg-neon-cyan/10",
+    text: "text-neon-cyan",
+    badge: "bg-neon-cyan/10 text-neon-cyan border-neon-cyan/20",
+  },
+  "electric-purple": {
+    cardBorder: "border-electric-purple/20",
+    mediaBorder: "border-electric-purple/20",
+    hoverOverlay: "bg-electric-purple/10",
+    text: "text-electric-purple",
+    badge: "bg-electric-purple/10 text-electric-purple border-electric-purple/20",
+  },
+  "neon-pink": {
+    cardBorder: "border-neon-pink/20",
+    mediaBorder: "border-neon-pink/20",
+    hoverOverlay: "bg-neon-pink/10",
+    text: "text-neon-pink",
+    badge: "bg-neon-pink/10 text-neon-pink border-neon-pink/20",
+  },
+  "neon-green": {
+    cardBorder: "border-neon-green/20",
+    mediaBorder: "border-neon-green/20",
+    hoverOverlay: "bg-neon-green/10",
+    text: "text-neon-green",
+    badge: "bg-neon-green/10 text-neon-green border-neon-green/20",
+  },
+};
+
 interface AwardProps {
   title: string;
   date: string;
@@ -7,25 +49,26 @@ interface AwardProps {
   description?: string;
   icon: React.ReactNode;
   mediaUrl?: string;
-  color: string;
+  color: AwardColor;
 }
 
 function AwardCard({ title, date, issuer, description, icon, mediaUrl, color }: AwardProps) {
+  const styles = AWARD_COLOR_CLASSES[color];
   return (
-    <div className={`glass-morphism rounded-xl overflow-hidden flex flex-col transition-all duration-300 hover:scale-[1.02] border border-${color}/20 hover:shadow-[0_0_20px_rgba(0,0,0,0.2)] group`}>
+    <div className={`glass-morphism rounded-xl overflow-hidden flex flex-col transition-all duration-300 hover:scale-[1.02] border ${styles.cardBorder} hover:shadow-[0_0_20px_rgba(0,0,0,0.2)] group`}>
       {/* Media Section */}
-      <div className={`relative h-52 w-full bg-navy/80 border-b border-${color}/20 overflow-hidden flex items-center justify-center`}>
+      <div className={`relative h-52 w-full bg-navy/80 border-b ${styles.mediaBorder} overflow-hidden flex items-center justify-center`}>
         {mediaUrl ? (
-          <a 
-            href={mediaUrl} 
-            target="_blank" 
-            rel="noopener noreferrer" 
+          <a
+            href={mediaUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="w-full h-full flex items-center justify-center relative cursor-pointer group/award block"
             title="Click to view full certificate"
           >
-            <img 
-              src={mediaUrl} 
-              alt={title} 
+            <img
+              src={mediaUrl}
+              alt={title}
               className="w-full h-full object-contain p-2 transition-transform duration-500 group-hover/award:scale-105"
             />
             <div className="absolute inset-0 bg-navy/60 opacity-0 group-hover/award:opacity-100 transition-opacity duration-300 flex items-center justify-center">
@@ -36,34 +79,34 @@ function AwardCard({ title, date, issuer, description, icon, mediaUrl, color }: 
           </a>
         ) : (
           <div className="flex flex-col items-center justify-center text-gray-500 opacity-60 group-hover:opacity-100 transition-opacity duration-300 p-4 text-center">
-            <ImageIcon size={40} className={`mb-2 text-${color}`} />
+            <ImageIcon size={40} className={`mb-2 ${styles.text}`} />
             <span className="font-rajdhani text-sm text-gray-400">Certificate Pending</span>
           </div>
         )}
-        
+
         {/* Glow effect overlay */}
-        <div className={`absolute inset-0 bg-${color}/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none`} />
+        <div className={`absolute inset-0 ${styles.hoverOverlay} opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none`} />
       </div>
 
       {/* Content Section */}
       <div className="p-6 flex flex-col flex-grow">
         <div className="flex justify-between items-start mb-4">
-          <div className={`p-3 rounded-lg bg-navy/80 text-${color}`}>
+          <div className={`p-3 rounded-lg bg-navy/80 ${styles.text}`}>
             {icon}
           </div>
-          <span className={`text-sm font-mono px-3 py-1 rounded-full bg-${color}/10 text-${color} border border-${color}/20`}>
+          <span className={`text-sm font-mono px-3 py-1 rounded-full border ${styles.badge}`}>
             {date}
           </span>
         </div>
-        
+
         <h3 className="text-xl font-rajdhani font-bold text-gray-100 mb-1">
           {title}
         </h3>
-        
-        <p className={`text-sm font-orbitron text-${color} mb-4`}>
+
+        <p className={`text-sm font-orbitron ${styles.text} mb-4`}>
           {issuer}
         </p>
-        
+
         {description && (
           <p className="text-gray-300 text-sm leading-relaxed mt-auto">
             {description}
@@ -75,7 +118,7 @@ function AwardCard({ title, date, issuer, description, icon, mediaUrl, color }: 
 }
 
 export default function AwardsSection() {
-  const awards = [
+  const awards: AwardProps[] = [
     {
       title: "MInT-athon 2025-26",
       date: "07/2026",
