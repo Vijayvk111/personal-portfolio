@@ -155,7 +155,8 @@ export default function ProjectsSection() {
       technologies: ["React.js", "Node.js", "PostgreSQL", "JWT"],
       iconColor: "text-neon-green",
       gradientFrom: "from-neon-green",
-      gradientTo: "to-electric-purple"
+      gradientTo: "to-electric-purple",
+      liveUrl: "https://loanassist.lovable.app/"
     },
     {
       icon: <BarChart3 size={96} />,
